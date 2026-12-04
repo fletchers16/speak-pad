@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Speak Pad settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 18px; min-width: 360px; max-width: 560px;
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #111; background: #fff;
+    }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .lede { margin: 0 0 16px; color: #444; }
+    fieldset { border: 2px solid #111; border-radius: 12px; padding: 12px 14px 14px; margin: 0 0 14px; }
+    legend { font-weight: 700; padding: 0 6px; }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; }
+    label.check { display: flex; gap: 10px; align-items: center; font-weight: 600; margin: 8px 0; }
+    input[type=text], input[type=number], select {
+      width: 100%; min-height: 44px; padding: 8px 10px; font: inherit;
+      border: 2px solid #111; border-radius: 10px; background: #fff; color: #111;
+    }
+    input[type=checkbox] { width: 24px; height: 24px; accent-color: #111; }
+    input[type=range] { width: 100%; accent-color: #111; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .row > * { flex: 1; }
+    button {
+      min-height: 48px; padding: 0 18px; font: inherit; font-weight: 700; cursor: pointer;
+      border: 2px solid #111; border-radius: 10px; background: #fff; color: #111;
+    }
+    button.primary { background: #111; color: #fff; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .note { font-size: 14px; color: #444; margin: 6px 0 0; }
+    #msg { font-weight: 700; min-height: 1.4em; }
+    #msg.warn { color: #b42318; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <h1>Speak Pad settings</h1>
+  <p class="lede">Open a chat on claude.ai and the pad appears in the corner. Dictate into it, then say the send command.</p>
+
+  <form id="form">
+    <fieldset>
+      <legend>Voice commands</legend>
+      <label for="cmdSend">Send to Claude</label>
+      <input id="cmdSend" type="text" autocomplete="off">
+      <label for="cmdUndo">Delete the last thing I said</label>
+      <input id="cmdUndo" type="text" autocomplete="off">
+      <label for="cmdClear">Clear the pad</label>
+      <input id="cmdClear" type="text" autocomplete="off">
+      <label for="cmdRead">Read Claude’s reply aloud</label>
+      <input id="cmdRead" type="text" autocomplete="off">
+      <label for="cmdStop">Stop reading</label>
+      <input id="cmdStop" type="text" autocomplete="off">
+      <p class="note">Commands work when they are the last words in the pad. Pick phrases the student says clearly and wouldn’t say by accident; two words work best.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Reading aloud</legend>
+      <label class="check"><input id="autoRead" type="checkbox"> Read each new reply from Claude automatically</label>
+      <label for="speechRate">Reading speed: <span id="rateOut"></span></label>
+      <div class="row">
+        <input id="speechRate" type="range" min="0.5" max="2" step="0.1">
+        <button type="button" id="test" style="flex:0 0 auto">Test voice</button>
+      </div>
+      <p class="note">Headphones help: without them the microphone can hear the computer reading. The pad ignores speech while reading, except “stop reading”.</p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pad</legend>
+      <label class="check"><input id="keepFocus" type="checkbox"> Keep the cursor in the pad (so dictation always lands there)</label>
+      <div class="row">
+        <div>
+          <label for="fontSize">Text size</label>
+          <input id="fontSize" type="number" min="14" max="44" step="1">
+        </div>
+        <div>
+          <label for="side">Corner</label>
+          <select id="side">
+            <option value="right">Bottom right</option>
+            <option value="left">Bottom left</option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="submit" class="primary">Save</button>
+      <button type="button" id="reset">Reset to defaults</button>
+      <span id="msg" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mock chat</title></head><body style="font-family:sans-serif">
+<main style="max-width:700px;margin:20px auto">
+  <div id="log"></div>
+  <fieldset>
+    <div contenteditable="true" class="ProseMirror" role="textbox" id="composer" style="min-height:40px;border:1px solid #ccc;padding:6px"></div>
+    <button aria-label="Send message" id="sendbtn" disabled>Send</button>
+  </fieldset>
+</main>
+<script>
+  const c = document.getElementById('composer'), b = document.getElementById('sendbtn'), log = document.getElementById('log');
+  window.sent = [];
+  const upd = () => { b.disabled = !c.innerText.trim(); };
+  c.addEventListener('input', upd);
+  function send() {
+    const t = c.innerText.trim(); if (!t) return;
+    window.sent.push(t); c.innerHTML = ''; upd();
+    const u = document.createElement('div'); u.className = 'user'; u.textContent = t; log.append(u);
+    const a = document.createElement('div'); a.setAttribute('data-is-streaming', 'true'); log.append(a);
+    const reply = 'You said: ' + t + '. This is a mock reply. It has two sentences.';
+    let i = 0;
+    const iv = setInterval(() => {
+      i += 8; a.textContent = reply.slice(0, i);
+      if (i >= reply.length) { clearInterval(iv); a.setAttribute('data-is-streaming', 'false'); c.focus(); }
+    }, 50);
+  }
+  b.addEventListener('click', send);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+</script></body></html>

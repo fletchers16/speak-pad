@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak Pad: information for school IT</title>
+  <link rel="icon" href="icon128.png">
+  <style>
+    :root { --ink:#14171F; --soft:#4A4F5C; --cream:#FBF8EF; --paper:#FFFEF9; --green:#1A7F37; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 34px; line-height:1.15; margin: 8px 0 8px; }
+    h2 { font-size: 25px; margin: 36px 0 10px; }
+    h3 { font-size: 20px; margin: 20px 0 6px; }
+    a { color: var(--green); font-weight: 600; }
+    .box { background:var(--paper); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; margin:14px 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background:#EFEBDD; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+    table { border-collapse: collapse; width:100%; background:var(--paper); border:2px solid var(--ink); }
+    th, td { text-align:left; padding: 10px 14px; border-bottom: 1px solid #DDD6C2; vertical-align: top; }
+    th { background:#EFEBDD; width: 32%; }
+    ol li, ul li { margin-bottom: 6px; }
+    .lede { font-size: 20px; color: var(--soft); }
+    footer { margin-top: 44px; color: var(--soft); font-size: 15px; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Speak Pad install guide</a></p>
+  <h1>Speak Pad: information for school IT</h1>
+  <p class="lede">A student with a speech disability uses Voiceitt to dictate. Speak Pad is a small, free Chrome extension that lets them use Claude (claude.ai) by voice. Please install it on the student’s account or device.</p>
+
+  <h2>Quick facts</h2>
+  <table>
+    <tr><th>Extension ID</th><td><code>kfbllbioaakkpoigjpfjiddopjhjcngi</code></td></tr>
+    <tr><th>Update URL (self-hosted)</th><td><code>https://fletchers16.github.io/speak-pad/updates.xml</code></td></tr>
+    <tr><th>Runs on</th><td><code>https://claude.ai/*</code> only (content script)</td></tr>
+    <tr><th>Permissions</th><td><code>storage</code> (saves settings), <code>tts</code> (reads Claude’s replies aloud with Chrome’s built-in voices)</td></tr>
+    <tr><th>Network and data</th><td>Makes no network requests of its own. No servers, analytics, tracking or remote code. It moves the student’s text from its pad into claude.ai’s message box.</td></tr>
+    <tr><th>Source code</th><td><a href="https://github.com/fletchers16/speak-pad">github.com/fletchers16/speak-pad</a> (open source, MIT license)</td></tr>
+    <tr><th>Privacy policy</th><td><a href="privacy.html">fletchers16.github.io/speak-pad/privacy.html</a></td></tr>
+  </table>
+
+  <h2>Option A (recommended): force-install it</h2>
+  <p>Speak Pad is self-hosted. Force-installing it from the update URL works on managed Chrome: enrolled ChromeOS devices, and Chrome on Windows or Mac managed by policy. It updates automatically.</p>
+
+  <h3>Google Admin console (Chromebooks or Chrome Browser Cloud Management)</h3>
+  <ol>
+    <li>Go to <b>Devices → Chrome → Apps &amp; extensions → Users &amp; browsers</b> and select the student’s organizational unit or group.</li>
+    <li>Click <b>Add</b> (the + button) → <b>Add Chrome app or extension by ID</b>.</li>
+    <li>Change <b>From the Chrome Web Store</b> to <b>From a custom URL</b>.</li>
+    <li>Extension ID: <code>kfbllbioaakkpoigjpfjiddopjhjcngi</code><br>URL: <code>https://fletchers16.github.io/speak-pad/updates.xml</code></li>
+    <li>Set <b>Installation policy</b> to <b>Force install + pin to browser toolbar</b>, then <b>Save</b>.</li>
+  </ol>
+
+  <h3>Windows (Group Policy or Intune) or Mac (configuration profile)</h3>
+  <p>Add this entry to the <code>ExtensionInstallForcelist</code> policy:</p>
+  <p><code>kfbllbioaakkpoigjpfjiddopjhjcngi;https://fletchers16.github.io/speak-pad/updates.xml</code></p>
+
+  <h2>Option B: let staff install it by hand</h2>
+  <p>Staff can follow the <a href="./">install guide</a>, which loads the extension from a folder. For that to work, Chrome’s extensions Developer mode has to be allowed for the student: see the <code>ExtensionDeveloperModeSettings</code> policy, or <code>DeveloperToolsAvailability</code> on older setups. If you use an extension allowlist, add the ID above. Option A is simpler to manage.</p>
+
+  <h2>The student also needs</h2>
+  <ul>
+    <li><b>Voiceitt for Chrome</b> (from the Chrome Web Store) allowed, signed in, and with microphone access.</li>
+    <li><b>claude.ai</b> allowed by the web filter.</li>
+    <li>A Claude account. Anthropic’s consumer terms require account holders to be at least 18. Check this against your district’s policy on AI tools.</li>
+  </ul>
+
+  <h2>Questions or problems</h2>
+  <p>Open an issue at <a href="https://github.com/fletchers16/speak-pad/issues">github.com/fletchers16/speak-pad/issues</a>.</p>
+
+  <footer>Speak Pad is an independent project. It is not made by or affiliated with Anthropic or Voiceitt.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Speak Pad — every rule is scoped to #speakpad-root so claude.ai's styles and ours don't mix. */
+#speakpad-root, #speakpad-root * { box-sizing: border-box; }
+
+#speakpad-root {
+  --sp-font: 22px;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #111;
+  line-height: 1.35;
+  text-align: left;
+}
+#speakpad-root.sp-left { right: auto; left: 20px; }
+
+#speakpad-root .sp-panel {
+  width: min(380px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+#speakpad-root.sp-collapsed .sp-panel { display: none; }
+
+#speakpad-root .sp-header { display: flex; align-items: center; gap: 8px; }
+#speakpad-root .sp-title { flex: 1; font-size: 16px; font-weight: 700; }
+#speakpad-root .sp-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #b42318; border: 2px solid #fff; box-shadow: 0 0 0 1px #111;
+}
+#speakpad-root .sp-dot.sp-ok { background: #1a7f37; }
+
+#speakpad-root .sp-icon-btn {
+  width: 40px; height: 40px; margin: 0; padding: 0;
+  font: inherit; font-size: 22px; font-weight: 700; line-height: 1;
+  background: #fff; color: #111; border: 2px solid #111; border-radius: 10px; cursor: pointer;
+}
+
+#speakpad-root .sp-text {
+  display: block; width: 100%; min-height: 140px; max-height: 40vh; margin: 0; padding: 10px;
+  resize: vertical;
+  font: inherit; font-size: var(--sp-font); line-height: 1.35;
+  color: #111; background: #fffdf3;
+  border: 2px solid #111; border-radius: 10px;
+}
+
+#speakpad-root .sp-status { min-height: 1.4em; font-size: 16px; font-weight: 600; }
+
+#speakpad-root .sp-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#speakpad-root .sp-btn {
+  min-height: 52px; margin: 0; padding: 6px 8px;
+  font: inherit; font-size: 17px; font-weight: 600;
+  color: #111; background: #fff;
+  border: 2px solid #111; border-radius: 10px; cursor: pointer;
+}
+#speakpad-root .sp-btn:hover { background: #f1f1f1; }
+#speakpad-root .sp-btn.sp-primary { grid-column: span 2; background: #111; color: #fff; font-size: 19px; }
+#speakpad-root .sp-btn.sp-primary:hover { background: #333; }
+
+#speakpad-root .sp-hint { font-size: 14px; color: #444; }
+
+#speakpad-root .sp-pill {
+  display: none;
+  min-height: 52px; padding: 0 20px; margin: 0;
+  font: inherit; font-size: 18px; font-weight: 700;
+  color: #fff; background: #111;
+  border: 2px solid #fff; border-radius: 999px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+#speakpad-root.sp-collapsed .sp-pill { display: inline-flex; align-items: center; }
+
+#speakpad-root .sp-text:focus,
+#speakpad-root button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}

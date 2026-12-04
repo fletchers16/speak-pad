@@ -1,0 +1,5 @@
+# Never commit the signing key: anyone with it could publish updates under Speak Pad's ID.
+*.pem
+dist/
+__pycache__/
+.DS_Store

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak Pad: install guide</title>
+  <meta name="description" content="Speak Pad lets a student who uses Voiceitt talk to Claude hands-free. Free install guide.">
+  <link rel="icon" href="icon128.png">
+  <style>
+    :root { --ink:#14171F; --soft:#4A4F5C; --cream:#FBF8EF; --paper:#FFFEF9; --green:#1A7F37; --mint:#E6F4EA; --warn:#8A4B00; --warnbg:#FFF4E0; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--cream); color:var(--ink); font:19px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display:flex; gap:18px; align-items:center; margin: 8px 0 24px; }
+    header img { width:72px; height:72px; }
+    h1 { font-size: 40px; line-height:1.1; margin:0; }
+    .tag { margin:4px 0 0; color:var(--soft); font-size:20px; }
+    h2 { font-size: 28px; margin: 40px 0 12px; }
+    h3 { font-size: 21px; margin: 18px 0 6px; }
+    p, li { max-width: 70ch; }
+    a { color: var(--green); font-weight: 600; }
+    .box { background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:18px 22px; margin:16px 0; }
+    .box.warn { background:var(--warnbg); border-color:var(--warn); }
+    .box.ok { background:var(--mint); border-color:var(--green); }
+    .step { display:grid; grid-template-columns: 56px 1fr; gap: 16px; background:var(--paper); border:2px solid var(--ink); border-radius:16px; padding:20px 22px; margin:18px 0; }
+    .num { width:56px; height:56px; border-radius:50%; background:var(--ink); color:var(--cream); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; }
+    .step h2 { margin: 6px 0 8px; font-size: 26px; }
+    .download { display:inline-block; margin: 8px 0 4px; padding: 18px 28px; background: var(--green); color: #fff; text-decoration: none; border-radius: 14px; font-size: 22px; font-weight: 800; }
+    .download:focus-visible, a:focus-visible { outline: 4px solid #2563eb; outline-offset: 3px; }
+    code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95em; background:#EFEBDD; padding: 2px 6px; border-radius: 6px; }
+    kbd { border:1px solid #CFC8B0; }
+    table { border-collapse: collapse; width:100%; background:var(--paper); border:2px solid var(--ink); border-radius:12px; overflow:hidden; }
+    th, td { text-align:left; padding: 12px 16px; border-bottom: 1px solid #DDD6C2; }
+    th { background:#EFEBDD; }
+    td.say { color: var(--green); font-weight: 700; white-space: nowrap; }
+    footer { margin-top: 48px; color: var(--soft); font-size: 16px; }
+    .small { font-size: 16px; color: var(--soft); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon128.png" alt="">
+    <div>
+      <h1>Speak Pad</h1>
+      <p class="tag">Lets a student who uses Voiceitt talk to Claude, hands-free.</p>
+    </div>
+  </header>
+
+  <div class="box">
+    <h3 style="margin-top:0">Before you start</h3>
+    <ul>
+      <li>Use the <b>Google Chrome</b> browser.</li>
+      <li><b>Voiceitt for Chrome</b> is installed and signed in on this computer.</li>
+      <li>The student can sign in to <b>claude.ai</b>. Claude’s terms require account holders to be 18 or older.</li>
+      <li>Setup takes about 5 minutes and only has to be done once.</li>
+    </ul>
+  </div>
+
+  <div class="box warn">
+    <b>On a school computer?</b> Schools often block installing extensions. If step 3 doesn’t work, send the school’s IT team this page:
+    <a href="school-it.html">Speak Pad: information for school IT</a>. IT can install it for the student in a couple of minutes, and then you can skip to step 5.
+  </div>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="num" aria-hidden="true">1</div>
+    <div>
+      <h2 id="s1">Download Speak Pad</h2>
+      <a class="download" href="https://github.com/fletchers16/speak-pad/releases/latest/download/speak-pad.zip">Download Speak Pad (.zip)</a>
+      <p class="small">It’s free. The file goes to your Downloads folder.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="num" aria-hidden="true">2</div>
+    <div>
+      <h2 id="s2">Unzip it into a folder that will stay</h2>
+      <h3>Windows</h3>
+      <p>Open your <b>Downloads</b> folder. Right-click <b>speak-pad.zip</b> → <b>Extract All…</b> → <b>Extract</b>. Then move the new <b>speak-pad</b> folder into <b>Documents</b>.</p>
+      <h3>Mac</h3>
+      <p>Open <b>Downloads</b> and double-click <b>speak-pad.zip</b>. Then move the new <b>speak-pad</b> folder into <b>Documents</b>.</p>
+      <h3>Chromebook</h3>
+      <p>School Chromebooks almost always need IT to install it. Send them <a href="school-it.html">the IT page</a>.</p>
+      <p><b>Don’t delete this folder later.</b> Chrome runs Speak Pad from it.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="num" aria-hidden="true">3</div>
+    <div>
+      <h2 id="s3">Turn on Developer mode</h2>
+      <p>Click Chrome’s address bar, type <code>chrome://extensions</code> and press <kbd>Enter</kbd>.</p>
+      <p>Turn on the <b>Developer mode</b> switch in the <b>top-right</b> corner.</p>
+      <p class="small">“Developer mode” only lets Chrome add extensions from a folder. It doesn’t change anything else.</p>
+      <div class="box warn" style="margin-bottom:0">If the switch is missing or greyed out, or Chrome says it’s <b>managed by your organization</b>, the school has blocked it. Send IT <a href="school-it.html">this page</a>.</div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="num" aria-hidden="true">4</div>
+    <div>
+      <h2 id="s4">Add Speak Pad to Chrome</h2>
+      <p>Click <b>Load unpacked</b> (top left). Pick the <b>speak-pad</b> folder in Documents, then click <b>Select</b> (or <b>Open</b>).</p>
+      <p>Speak Pad now shows in the list. To make settings easy to reach: click the puzzle-piece icon in Chrome’s toolbar, then the pin next to <b>Speak Pad</b>.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div class="num" aria-hidden="true">5</div>
+    <div>
+      <h2 id="s5">Try it</h2>
+      <p>Go to <a href="https://claude.ai">claude.ai</a>, sign in and start a new chat. The pad appears in the <b>bottom-right corner</b>. A <b style="color:var(--green)">green dot</b> means it’s ready.</p>
+      <p>Click inside the pad once, turn on Voiceitt, and say:</p>
+      <p style="font-size:24px; font-weight:700">“What is photosynthesis? Send message.”</p>
+      <p>The question goes to Claude. Say <b>“read reply”</b> to hear the answer.</p>
+    </div>
+  </section>
+
+  <h2>What to say</h2>
+  <table>
+    <thead><tr><th>Say</th><th>What happens</th></tr></thead>
+    <tbody>
+      <tr><td class="say">“send message”</td><td>Sends the pad to Claude</td></tr>
+      <tr><td class="say">“delete that”</td><td>Removes the last thing said</td></tr>
+      <tr><td class="say">“clear message”</td><td>Empties the pad</td></tr>
+      <tr><td class="say">“read reply”</td><td>Reads Claude’s latest answer aloud</td></tr>
+      <tr><td class="say">“stop reading”</td><td>Stops reading</td></tr>
+    </tbody>
+  </table>
+  <p>Commands only count as the <b>last words</b> in the pad, so “please send message to my teacher” won’t send anything. Every command also has a big button. To change the words, click the Speak Pad icon in Chrome’s toolbar.</p>
+
+  <h2>If something goes wrong</h2>
+  <ul>
+    <li><b>Can’t turn on Developer mode:</b> the school blocks it. Send IT <a href="school-it.html">this page</a>.</li>
+    <li><b>claude.ai won’t open, or says it’s blocked:</b> the school’s web filter blocks it. Ask IT to allow claude.ai.</li>
+    <li><b>No pad on claude.ai:</b> open <code>chrome://extensions</code> and check that Speak Pad is switched on, then reload the claude.ai page.</li>
+    <li><b>The dot is red:</b> open or start a chat. If it stays red, Claude’s website may have changed. <a href="https://github.com/fletchers16/speak-pad/issues">Report it here</a>.</li>
+    <li><b>Words go into Claude’s box instead of the pad:</b> click inside the pad once.</li>
+    <li><b>The pad hears the computer reading:</b> use headphones.</li>
+  </ul>
+
+  <h2>Updating later</h2>
+  <p>Download the zip again and unzip it over the old <b>speak-pad</b> folder, replacing the files. Then open <code>chrome://extensions</code> and click the circular arrow on Speak Pad. If IT installed it, it updates by itself.</p>
+
+  <footer>
+    <p>Speak Pad is free and open source: <a href="https://github.com/fletchers16/speak-pad">source code</a> · <a href="privacy.html">privacy</a> · <a href="school-it.html">for school IT</a></p>
+    <p>Speak Pad is an independent project. It is not made by or affiliated with Anthropic or Voiceitt.</p>
+  </footer>
+</main>
+</body>
+</html>

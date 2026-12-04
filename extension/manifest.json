@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Speak Pad",
+  "short_name": "Speak Pad",
+  "version": "1.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApoEdYZ2lwCpiezL5GxVUa2pfTgKwNWX8FshsQ0vKEbuFO0Cm8tTm61WVGHB9hlWZxF2EVgYpkGd4G5T4BOpA+mfZVYmSJHhKNLHltGK7/eGKRLJI5FsBAQU/Ieo7vlmR8VcgWa1SjfKqgdKXvh9LM6azMaZD9k7nDwevtcJPkjxyj6Om6eLNoa8yJKEPzFI6HY6M2JkT1MvQUbjaYCGZvMQqIVtIJEzsklKCagcgHX5QgWNpobWUCUjsMAOXJrPUCBi4amzDBbc/2bajD4wnWIUuTFCFPz/ViTkf+zyo0a60M3NnnjS8mKmXMHPMJBEEKpOMSon7EWJ/upB8Q3edMQIDAQAB",
+  "description": "Hands-free voice input for claude.ai. Dictate into a large pad, check it, then say \"send message\". Built for Voiceitt users.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "tts"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "defaults.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Speak Pad settings",
+    "default_popup": "options.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
