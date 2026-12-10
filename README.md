@@ -29,7 +29,7 @@ Speak Pad runs only on `https://claude.ai/*`. Its permissions are `storage` (set
 - `extension/content.js`: the pad, voice commands and read-aloud. Everything tied to claude.ai's page layout is in the `SELECTORS` block near the top. If claude.ai changes and the pad's dot turns red, fix it there.
 - `extension/background.js`: reads replies aloud with Chrome's own voices, which works even if the page was never clicked.
 - Dictation tools type in different ways, and the pad handles all of these: inserting text, typing key by key, streaming partial words, and rewriting the whole box with everything heard so far. In the last case, text the pad already sent would otherwise reappear, so the pad drops it.
-- `docs/`: the install guide, the school IT page and the privacy policy, served by GitHub Pages. It also holds the signed `speak-pad.crx` and `updates.xml` that managed Chrome installs from.
+- `docs/`: the install guide, the school IT page and the privacy policy, served by GitHub Pages. It also holds the download (`speak-pad.zip`), plus the signed `speak-pad.crx` and `updates.xml` that managed Chrome installs from.
 
 ## Tests
 
@@ -45,9 +45,8 @@ The tests have not yet been run against the live claude.ai site or with Voiceitt
 ## Releasing an update
 
 1. Raise `"version"` in `extension/manifest.json`.
-2. `./build.sh /path/to/speak-pad-signing-key.pem` builds `dist/speak-pad.zip`, `docs/speak-pad.crx` and `docs/updates.xml`.
-3. Commit and push. Managed installs update themselves from `updates.xml`.
-4. `gh release create vX.Y.Z dist/speak-pad.zip --title "Speak Pad X.Y.Z"` updates the install guide's download button.
+2. `./build.sh /path/to/speak-pad-signing-key.pem` builds `docs/speak-pad.zip` (the install page's download), `docs/speak-pad.crx` and `docs/updates.xml`.
+3. Commit and push. The download button serves the new zip, and managed installs update themselves from `updates.xml`.
 
 The signing key is **not** in this repo, and must never be. It fixes the extension ID (`kfbllbioaakkpoigjpfjiddopjhjcngi`). If it's lost, managed installs can't be updated under the same ID.
 

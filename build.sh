@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the release files from extension/:
-#   dist/speak-pad.zip     the download for hand installs (attach it to a GitHub release)
+#   docs/speak-pad.zip     the download for hand installs (the install page's Download button)
 #   docs/speak-pad.crx     the signed package school IT installs from
 #   docs/updates.xml       tells managed Chrome which version is current
 #
@@ -15,6 +15,7 @@ VERSION=$(python3 -c 'import json; print(json.load(open("extension/manifest.json
 
 rm -rf dist && mkdir -p dist
 (cd extension && zip -rq -X ../dist/speak-pad.zip . -x '.*')
+cp dist/speak-pad.zip docs/speak-pad.zip
 
 TMP=$(mktemp -d)
 cp -r extension "$TMP/speak-pad"
@@ -34,5 +35,4 @@ cat > docs/updates.xml <<XML
 XML
 
 echo "Built version $VERSION:"
-echo "  dist/speak-pad.zip   -> gh release create v$VERSION dist/speak-pad.zip"
-echo "  docs/speak-pad.crx and docs/updates.xml -> commit and push"
+echo "  docs/speak-pad.zip, docs/speak-pad.crx, docs/updates.xml -> commit and push"

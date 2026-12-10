@@ -5,7 +5,7 @@ Speak Pad works without any store: see the install guide and the school IT page.
 ## Publishing to the Chrome Web Store (one-time setup)
 
 1. Register at the Chrome Web Store Developer Dashboard. There's a one-time $5 fee. Consider using a separate email for this, because it can't be changed later.
-2. Make a copy of `dist/speak-pad.zip` with the `"key"` line removed from `manifest.json`, because the store rejects packages that set their own key. Then click **New item** and upload it.
+2. Make a copy of `docs/speak-pad.zip` with the `"key"` line removed from `manifest.json`, because the store rejects packages that set their own key. Then click **New item** and upload it.
 3. **Store listing:** paste the text from section 4. Upload `promo-tile-440x280.png`, and add one screenshot at **1280×800**. Take it on claude.ai so it shows the real page.
 4. **Distribution → Visibility:** choose **Unlisted**. It won't show up in search, but anyone with the link can install it. Switch it to Public later if you want.
 5. **Privacy tab:** paste the answers from section 5 and link the privacy policy: https://fletchers16.github.io/speak-pad/privacy.html
